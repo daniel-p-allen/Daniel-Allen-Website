@@ -99,7 +99,7 @@ import { RouterLink } from 'vue-router'
             Audited and rebuilt in July 2026: the build went from 7.5MB to under 250KB
             after an unused 11MB video and a 7.3MB autoplaying one were removed, and
             the layout, link handling and heading structure were fixed. It now carries
-            58 automated tests, run at desktop width and at a real phone viewport, plus
+            39 unit tests and 90 browser tests, run at desktop width and at a real phone viewport, plus
             a check that fails the build if the page weight creeps back up.
           </div>
         </div>
@@ -107,39 +107,28 @@ import { RouterLink } from 'vue-router'
         <div class="project-row">
           <div class="project-name">
             <a
-              href="https://github.com/daniel-p-allen/LLM-Powered-Quiz-App"
+              href="https://github.com/daniel-p-allen/llm-powered-quiz"
               target="_blank"
               rel="noopener noreferrer"
             >
-              LLM-Powered Quiz Platform – Android Client & Flask Backend
+              LLM-Powered Quiz App – Android client and Flask server
             </a>
           </div>
           <div class="project-desc">
-            <strong>Overview:</strong> A full-stack quiz and learning application integrating a large-language-model backend
-            with a multi-user Android client. The system demonstrates secure client–server communication, local data persistence,
-            API design, and LLM integration through the Hugging Face Gemma 3-27B model.
+            An Android app that generates quizzes with a large language model, marks them and
+            keeps a history of your results. You pick topics, get questions written on demand,
+            and review every attempt.
             <br><br>
-
-            <strong>Frontend (Android):</strong>  
-            Built in Java using Android Studio with XML-based layouts and Retrofit2 for network communication.  
-            The client handles user authentication, question retrieval, answer submission, and result tracking through a
-            REST interface exposed by the Flask API. Local storage and state management are implemented with Room Database
-            (DAO architecture), allowing offline caching and session continuity. The UI applies Material Design principles and
-            clean separation between data, adapter, and view layers for maintainability.
+            The app is Java with Retrofit and Room. Up to four local user profiles each keep their
+            own quiz history on the device, and marking happens in the app. A small Flask server
+            sends the topic to a language model and parses the reply into questions the app can use.
             <br><br>
-
-            <strong>Backend (Flask + LLM):</strong>  
-            Python Flask server exposing REST endpoints for quiz creation, evaluation, and user/session management.
-            The backend connects to Hugging Face via the Gemma 3-27B inference API, transforming user requests into structured
-            prompts and returning generated questions or reasoning feedback. JWT-style authentication, environment-isolated
-            tokens, and CORS-safe responses ensure secure external access.  
-            The design mirrors production-grade service layers, demonstrating integration between traditional web APIs and
-            transformer-based inference services.
-            <br><br>
-
-            <strong>Connection flow:</strong>  
-            Android app → Flask API (10.0.2.2:5000 during dev / deployed server in production) → Hugging Face LLM.  
-            The architecture separates presentation, logic, and model inference layers for scalability and maintainability.
+            The model side changed during the project. I first built it against Gemma 3 27B through
+            Hugging Face, and tried four ways of calling a model: the hosted router, the Hugging Face
+            SDK, a local pipeline and loading the model directly. Once the Hugging Face free allowance
+            ran out after a handful of quizzes, I reworked the server to use Llama 3.3 70B on Groq's
+            free tier, and kept the Hugging Face version in the repo. It runs locally rather than being
+            hosted. The server has 18 automated tests, and CI checks that no credentials are committed.
           </div>
         </div>
 
@@ -154,10 +143,17 @@ import { RouterLink } from 'vue-router'
             </a>
           </div>
           <div class="project-desc">
-            A full stack news and newsletter application integrating React on the client side with a Node.js and Express backend hosted on Netlify. 
-            It combines multiple live APIs and external services, including Mailchimp for audience management, SendGrid for transactional email automation, and Stripe for payment handling. 
-            The project demonstrated end-to-end development, from frontend validation and state management to serverless backend logic for subscription and email workflows. 
-            It highlighted the importance of asynchronous request handling, environment variable security, and UX design for user-facing systems.
+            A news and Q&amp;A site for developers: read and post articles, ask and answer questions,
+            subscribe to a newsletter, and unlock a premium analytics dashboard. React 19 and Vite on
+            the front, an Express API with SQLite behind it, scrypt-hashed passwords and signed
+            session tokens, with admin and premium access enforced on the server.
+            <br><br>
+            It began as a university project on Firebase, Netlify Functions and Stripe, which only
+            worked with my own cloud keys, so anyone who cloned it saw a blank screen. I rebuilt the
+            backend to run locally with seeded data: one command and it works, no accounts needed.
+            Stripe, Mailchimp and SendGrid are only called when their keys are set. Otherwise the
+            app shows the exact request it would have made. It is not hosted. It has 51 server tests
+            that drive the real API over HTTP, and 28 client tests.
           </div>
         </div>
 
